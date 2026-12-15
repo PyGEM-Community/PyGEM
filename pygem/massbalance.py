@@ -17,6 +17,8 @@ from oggm.core.massbalance import MassBalanceModel
 from pygem.setup.config import ConfigManager
 from pygem.utils._funcs import annualweightedmean_array
 
+__all__ = ['PyGEMMassBalance', 'PyGEMMassBalance_wrapper']
+
 # instantiate ConfigManager
 config_manager = ConfigManager()
 # read the config

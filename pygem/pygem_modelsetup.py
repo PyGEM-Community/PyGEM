@@ -20,6 +20,8 @@ import pandas as pd
 
 from pygem.setup.config import ConfigManager
 
+__all__ = ['datesmodelrun', 'selectglaciersrgitable', 'split_list']
+
 # instantiate ConfigManager
 config_manager = ConfigManager()
 # read the config

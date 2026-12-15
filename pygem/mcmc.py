@@ -17,6 +17,8 @@ from tqdm import tqdm
 
 from pygem.setup.config import ConfigManager
 
+__all__ = ['mbPosterior', 'Metropolis']
+
 # instantiate ConfigManager
 config_manager = ConfigManager()
 # read the config

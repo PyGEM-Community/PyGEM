@@ -31,6 +31,13 @@ from pygem.shop import (
     meltextent_and_snowline_1d,
 )
 
+__all__ = [
+    'single_flowline_glacier_directory',
+    'single_flowline_glacier_directory_with_calving',
+    'get_spinup_flowlines',
+    'update_cfg',
+]
+
 # instantiate ConfigManager
 config_manager = ConfigManager()
 # read the config

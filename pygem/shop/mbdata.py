@@ -22,6 +22,8 @@ from oggm.utils import entity_task
 from pygem.setup.config import ConfigManager
 from pygem.utils._funcs import parse_period
 
+__all__ = ['mb_df_to_gdir']
+
 # instantiate ConfigManager
 config_manager = ConfigManager()
 # read the config

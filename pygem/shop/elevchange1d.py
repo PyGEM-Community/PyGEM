@@ -24,6 +24,8 @@ from scipy.stats import binned_statistic
 # pygem imports
 from pygem.setup.config import ConfigManager
 
+__all__ = ['dh_1d_to_gdir']
+
 # instantiate ConfigManager
 config_manager = ConfigManager()
 # read the config

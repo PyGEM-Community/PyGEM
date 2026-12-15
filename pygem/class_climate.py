@@ -19,6 +19,8 @@ import xarray as xr
 
 from pygem.setup.config import ConfigManager
 
+__all__ = ['GCM']
+
 # instantiate ConfigManager
 config_manager = ConfigManager()
 # read the config

@@ -16,6 +16,8 @@ import pickle
 import numpy as np
 import pandas as pd
 
+__all__ = ['get_same_glaciers', 'glac_num_fromrange', 'glac_fromcsv', 'glac_wo_cal']
+
 
 # %% ----- Functions to select specific glacier numbers -----
 def get_same_glaciers(glac_fp, ending):

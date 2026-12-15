@@ -21,6 +21,8 @@ from oggm.utils import entity_task
 # pygem imports
 from pygem.setup.config import ConfigManager
 
+__all__ = ['meltextent_1d_to_gdir', 'snowline_1d_to_gdir']
+
 # instantiate ConfigManager
 config_manager = ConfigManager()
 # read the config

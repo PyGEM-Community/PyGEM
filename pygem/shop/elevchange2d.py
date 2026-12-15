@@ -19,6 +19,8 @@ import pandas as pd
 import xarray as xr
 from packaging.version import Version
 
+__all__ = ['dhdt_to_gdir', 'dhdt_statistics', 'compile_hugonnet_statistics', 'dh_1d']
+
 try:
     import rasterio
     from rasterio import MemoryFile
