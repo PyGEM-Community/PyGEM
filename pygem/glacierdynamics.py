@@ -20,6 +20,8 @@ from oggm.exceptions import InvalidParamsError
 
 from pygem.setup.config import ConfigManager
 
+__all__ = ['MassRedistributionCurveModel']
+
 # instantiate ConfigManager
 config_manager = ConfigManager()
 # read the config

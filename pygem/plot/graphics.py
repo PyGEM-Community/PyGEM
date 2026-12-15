@@ -18,6 +18,14 @@ from scipy.stats import binned_statistic
 
 from pygem.utils.stats import effective_n
 
+__all__ = [
+    'plot_elev_change_1d',
+    'plot_modeloutput_section',
+    'plot_mcmc_chain',
+    'plot_resid_histogram',
+    'plot_mcmc_elev_change_1d',
+]
+
 
 def plot_elev_change_1d(data_dict, figsize=(5, 3), title=None):
     """

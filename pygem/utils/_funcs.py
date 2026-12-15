@@ -17,6 +17,8 @@ from scipy.interpolate import interp1d
 
 from pygem.setup.config import ConfigManager
 
+__all__ = ['str2bool', 'parse_period', 'annualweightedmean_array', 'interp1d_fill_gaps']
+
 # instantiate ConfigManager
 config_manager = ConfigManager()
 # read the config

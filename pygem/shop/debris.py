@@ -20,6 +20,8 @@ from oggm.utils import entity_task, ncDataset
 # pygem imports
 from pygem.setup.config import ConfigManager
 
+__all__ = ['debris_to_gdir', 'debris_binned']
+
 # instantiate ConfigManager
 config_manager = ConfigManager()
 # read the config

@@ -18,6 +18,15 @@ from scipy.stats import percentileofscore
 
 from pygem.setup.config import ConfigManager
 
+__all__ = [
+    'temp_biasadj_HH2015',
+    'prec_biasadj_HH2015',
+    'prec_biasadj_opt1',
+    'temp_biasadj_QDM',
+    'prec_biasadj_QDM',
+    'monthly_avg_array_rolled',
+]
+
 # instantiate ConfigManager
 config_manager = ConfigManager()
 # read the config
