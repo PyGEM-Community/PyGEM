@@ -235,3 +235,48 @@ def append_json(file_path, new_key, new_value):
         print('Error: The file does not contain valid JSON.')
     except Exception as e:
         print(f'An unexpected error occurred: {e}')
+
+
+def sample_calving_k(calving_k, calving_k_nmad, nsims, max_draws=100000):
+    """
+    Draw calving_k values for nsims simulations.
+
+    Values are drawn from a normal distribution around calving_k with standard deviation
+    calving_k_nmad and clipped to 0.001-5. Draws are repeated until the median of the values
+    is within 0.001 of calving_k.
+
+    Parameters
+    ----------
+    calving_k : float
+        calibrated (or regional median) frontal ablation parameter
+    calving_k_nmad : float
+        normalized median absolute deviation of calving_k
+    nsims : int
+        number of simulations
+    max_draws : int
+        number of draws to try before giving up
+
+    Returns
+    -------
+    numpy.ndarray of length nsims
+
+    Raises
+    ------
+    ValueError
+        if no draw has a median within 0.001 of calving_k after max_draws draws, for example when
+        calving_k is outside 0.001-5 or calving_k_nmad is NaN
+    """
+    if nsims == 1:
+        return np.array([calving_k])
+
+    for _ in range(max_draws):
+        calving_k_values = calving_k + np.random.normal(loc=0, scale=calving_k_nmad, size=nsims)
+        calving_k_values[calving_k_values < 0.001] = 0.001
+        calving_k_values[calving_k_values > 5] = 5
+        if abs(np.median(calving_k_values) - calving_k) < 0.001:
+            return calving_k_values
+
+    raise ValueError(
+        f'no calving_k values with a median within 0.001 of calving_k={calving_k} '
+        f'(calving_k_nmad={calving_k_nmad}, nsims={nsims}) after {max_draws} draws'
+    )
