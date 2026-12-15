@@ -57,7 +57,7 @@ from pygem.oggm_compat import (
 from pygem.output import calc_stats_array
 from pygem.plot import graphics
 from pygem.shop import debris
-from pygem.utils._funcs import str2bool
+from pygem.utils._funcs import sample_calving_k, str2bool
 
 cfg.PARAMS['hydro_month_nh'] = 1
 cfg.PARAMS['hydro_month_sh'] = 1
@@ -731,25 +731,7 @@ def run(list_packed_vars):
                             calving_k = np.median(calving_df_reg.calving_k)
                             calving_k_nmad = 0
 
-                        if nsims == 1:
-                            calving_k_values = np.array([calving_k])
-                        else:
-                            calving_k_values = calving_k + np.random.normal(loc=0, scale=calving_k_nmad, size=nsims)
-                            calving_k_values[calving_k_values < 0.001] = 0.001
-                            calving_k_values[calving_k_values > 5] = 5
-
-                            #                            calving_k_values[:] = calving_k
-
-                            while not abs(np.median(calving_k_values) - calving_k) < 0.001:
-                                calving_k_values = calving_k + np.random.normal(loc=0, scale=calving_k_nmad, size=nsims)
-                                calving_k_values[calving_k_values < 0.001] = 0.001
-                                calving_k_values[calving_k_values > 5] = 5
-
-                            #                                print(calving_k, np.median(calving_k_values))
-
-                            assert abs(np.median(calving_k_values) - calving_k) < 0.001, (
-                                'calving_k distribution too far off'
-                            )
+                        calving_k_values = sample_calving_k(calving_k, calving_k_nmad, nsims)
 
                         if debug:
                             print(
